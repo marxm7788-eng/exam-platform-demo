@@ -2193,3 +2193,12 @@ const st=document.createElement('style');st.id='v17c-blue';st.textContent=`
 .lp-feat i,.lp-feat .ic{background:rgba(37,99,235,.25)!important;color:#93c5fd!important}`;
 document.head.appendChild(st);
 })();
+
+// ===== v17d: login-card teal holdouts -> blue (Nov 29) =====
+(function(){
+const st=document.createElement('style');st.id='v17d-blue';st.textContent=`
+.btn-login-main,.btn-primary.btn-block{background:linear-gradient(135deg,#2563eb,#3b82f6)!important;box-shadow:0 8px 22px rgba(37,99,235,.35)!important;color:#fff!important}
+.hero-kicker{color:#93c5fd!important}
+#loginpage .sub{color:#3b82f6!important}`;
+document.head.appendChild(st);
+})();

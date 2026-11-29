@@ -2222,3 +2222,10 @@ const st=document.createElement('style');st.id='v17f-blue';st.textContent=`
 #side .av,#side .sidebar-avatar{background:linear-gradient(145deg,#93c5fd,#2563eb)!important;color:#0c1e36!important}`;
 document.head.appendChild(st);
 })();
+
+// ===== v17g: topbar clock/calendar icons -> blue (Nov 29) =====
+(function(){
+const st=document.createElement('style');st.id='v17g-blue';st.textContent=`
+.top .fa-calendar-days,.top .fa-clock,header .fa-calendar-days,header .fa-clock{color:#2563eb!important}`;
+document.head.appendChild(st);
+})();

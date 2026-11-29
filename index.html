@@ -887,107 +887,105 @@ body:has(#loginpage:not(.hidden)){overflow:hidden}
 /* =====================================================================
    TRUE DARK MODE: refined deep navy / charcoal (replaces the invert hack)
    ===================================================================== */
-html[data-theme=dark]{filter:none!important;background:#0D1620}
+html[data-theme=dark]{filter:none!important;background:#07111f}
 html[data-theme=dark] img,html[data-theme=dark] video,html[data-theme=dark] .side,html[data-theme=dark] .login-art,html[data-theme=dark] .hero,html[data-theme=dark] .bar,html[data-theme=dark] .av,html[data-theme=dark] .pav,html[data-theme=dark] .stepcard .num,html[data-theme=dark] .side-backdrop,html[data-theme=dark] #loginTheme,html[data-theme=dark] #ntBadge,html[data-theme=dark] #loginpage .bgslides,html[data-theme=dark] #loginpage .bgslides img{filter:none!important}
 html[data-theme=dark] body{
- background:
-  radial-gradient(1100px 500px at 85% -10%, #0e858214, transparent 60%),
-  radial-gradient(900px 480px at -10% 15%, #16324f22, transparent 60%),
-  linear-gradient(160deg,#101C2A 0%,#0C1520 60%,#0B131D 100%)!important;
- color:#D9E4EF;
+ background:linear-gradient(135deg,#07111f,#0b1a30 55%,#091525) fixed!important;
+ color:#e6eefb;
 }
 html[data-theme=dark] .panel,html[data-theme=dark] .stat,html[data-theme=dark] .pair-card,html[data-theme=dark] .stepcard{
- background:rgba(24,37,53,.78);border:1px solid rgba(255,255,255,.08);
- box-shadow:0 1px 2px #00000030,0 18px 44px -18px #00000066;
+ background:rgba(22,38,64,.58);border:1px solid rgba(160,195,255,.14);backdrop-filter:blur(16px) saturate(1.3);-webkit-backdrop-filter:blur(16px) saturate(1.3);
+ box-shadow:0 10px 34px rgba(0,0,0,.35),inset 0 1px 0 rgba(160,195,255,.08);
 }
-html[data-theme=dark] .top{background:rgba(13,23,34,.82);border-bottom:1px solid rgba(255,255,255,.08);box-shadow:0 6px 24px -12px #00000066}
-html[data-theme=dark] #topBrand{color:#E8F0F7}
-html[data-theme=dark] #topBrand small{color:#8FA6BB}
-html[data-theme=dark] #pagetitle{color:#E8F0F7}
-html[data-theme=dark] #editionlabel{color:#8FA6BB}
-html[data-theme=dark] #clock b{color:#E8F0F7}
-html[data-theme=dark] #clock small{color:#8FA6BB}
-html[data-theme=dark] #topbarTabs{background:#142436;border-color:#223850}
-html[data-theme=dark] #topbarTabs button{color:#9FB4C8}
-html[data-theme=dark] #topbarTabs button:hover{color:#E8F0F7}
+html[data-theme=dark] .top{background:rgba(26,44,74,.78);border-bottom:1px solid rgba(130,170,255,.16);box-shadow:0 6px 24px -12px rgba(0,0,0,.4);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+html[data-theme=dark] #topBrand{color:#e6eefb}
+html[data-theme=dark] #topBrand small{color:#9db2d0}
+html[data-theme=dark] #pagetitle{color:#e6eefb}
+html[data-theme=dark] #editionlabel{color:#9db2d0}
+html[data-theme=dark] #clock b{color:#e6eefb}
+html[data-theme=dark] #clock small{color:#9db2d0}
+html[data-theme=dark] #topbarTabs{background:rgba(26,44,74,.6);border-color:rgba(130,170,255,.16)}
+html[data-theme=dark] #topbarTabs button{color:#9db2d0}
+html[data-theme=dark] #topbarTabs button:hover{color:#e6eefb}
 html[data-theme=dark] #topbarTabs button.active{color:#fff}
 html[data-theme=dark] #themeBtn,html[data-theme=dark] #ntBtn,html[data-theme=dark] #avBtn,html[data-theme=dark] button.light{
- background:rgba(30,45,63,.85);border-color:#2A3F58;color:#D9E4EF;
+ background:rgba(26,44,74,.78);border-color:rgba(130,170,255,.16);color:#dbe7f8;
 }
-html[data-theme=dark] .head h1{color:#E8F0F7}
-html[data-theme=dark] .head p{color:#8FA6BB}
-html[data-theme=dark] .panel h2,html[data-theme=dark] .panel h3{color:#E8F0F7}
-html[data-theme=dark] .stat span{color:#8FA6BB}
-html[data-theme=dark] .stat strong{background:linear-gradient(120deg,#E8F0F7,#5EC8C3);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+html[data-theme=dark] .head h1{color:#e6eefb}
+html[data-theme=dark] .head p{color:#9db2d0}
+html[data-theme=dark] .panel h2,html[data-theme=dark] .panel h3{color:#e6eefb}
+html[data-theme=dark] .stat span{color:#9db2d0}
+html[data-theme=dark] .stat strong{background:linear-gradient(120deg,#e6eefb,#7bb2ff);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 html[data-theme=dark] input,html[data-theme=dark] select,html[data-theme=dark] textarea{
- background:#101D2B!important;border-color:#2A3F58!important;color:#E8F0F7!important;
+ background:rgba(26,44,74,.78)!important;border-color:rgba(130,170,255,.16)!important;color:#e6eefb!important;
 }
-html[data-theme=dark] input::placeholder{color:#5F738A}
-html[data-theme=dark] .tablewrap{background:rgba(24,37,53,.6);border-color:#223850}
+html[data-theme=dark] input::placeholder{color:#7e93b8}
+html[data-theme=dark] .tablewrap{background:rgba(22,38,64,.4);border-color:rgba(130,170,255,.16)}
 html[data-theme=dark] table{background:transparent}
-html[data-theme=dark] th{background:#1A2C40;color:#9FB4C8}
-html[data-theme=dark] td{color:#D9E4EF;border-bottom-color:#223850}
-html[data-theme=dark] tbody tr:hover td{background:#0e858212}
-html[data-theme=dark] .badge{background:#223850;color:#B9CADD}
-html[data-theme=dark] .badge.green{background:#0f3d33;color:#5EC8A9}
-html[data-theme=dark] .badge.amber{background:#3d2f12;color:#E3B45C}
-html[data-theme=dark] .badge.redtag{background:#3d1a1e;color:#E58A93}
-html[data-theme=dark] .badge.blue{background:#16304a;color:#7FB3E8}
-html[data-theme=dark] .notice{background:#14304A;color:#9CC3E8;border-color:#1f4465}
-html[data-theme=dark] .notice.warning{background:#3A2E12;color:#E3B45C;border-color:#54441c}
-html[data-theme=dark] .empty{color:#8FA6BB}
-html[data-theme=dark] .empty b{color:#E8F0F7}
-html[data-theme=dark] .muted{color:#8FA6BB}
-html[data-theme=dark] .modal{background:#162534;border:1px solid #223850}
-html[data-theme=dark] .modal h3{color:#E8F0F7}
+html[data-theme=dark] th{background:rgba(91,157,255,.10);color:#9db2d0}
+html[data-theme=dark] td{color:#dbe7f8;border-bottom-color:rgba(130,170,255,.12)}
+html[data-theme=dark] tbody tr:hover td{background:rgba(91,157,255,.07)}
+html[data-theme=dark] .badge{background:rgba(160,195,255,.12);color:#b9cbe6}
+html[data-theme=dark] .badge.green{background:rgba(46,189,126,.15);color:#4ade80}
+html[data-theme=dark] .badge.amber{background:rgba(148,163,184,.16);color:#94a3b8}
+html[data-theme=dark] .badge.redtag{background:rgba(239,83,80,.14);color:#f87171}
+html[data-theme=dark] .badge.blue{background:rgba(91,157,255,.14);color:#7bb2ff}
+html[data-theme=dark] .notice{background:rgba(91,157,255,.10);color:#7bb2ff;border-color:rgba(91,157,255,.25)}
+html[data-theme=dark] .notice.warning{background:rgba(148,163,184,.12);color:#94a3b8;border-color:rgba(148,163,184,.3)}
+html[data-theme=dark] .empty{color:#9db2d0}
+html[data-theme=dark] .empty b{color:#e6eefb}
+html[data-theme=dark] .muted{color:#9db2d0}
+html[data-theme=dark] .modal{background:rgba(22,38,64,.92);border:1px solid rgba(160,195,255,.14)}
+html[data-theme=dark] .modal h3{color:#e6eefb}
 html[data-theme=dark] .modalbg{background:#050b12cc}
-html[data-theme=dark] .check{background:#142436;border-color:#223850;color:#D9E4EF}
-html[data-theme=dark] .check:has(input:checked){background:#0f3d33;border-color:#0E8582}
-html[data-theme=dark] .step{background:#142436;border-color:#223850;color:#8FA6BB}
-html[data-theme=dark] .step b{color:#D9E4EF}
-html[data-theme=dark] .step.active{background:linear-gradient(135deg,#16324F,#0E8582);color:#fff}
+html[data-theme=dark] .check{background:rgba(26,44,74,.6);border-color:rgba(130,170,255,.16);color:#dbe7f8}
+html[data-theme=dark] .check:has(input:checked){background:rgba(91,157,255,.14);border-color:#5b9dff}
+html[data-theme=dark] .step{background:rgba(26,44,74,.6);border-color:rgba(130,170,255,.16);color:#9db2d0}
+html[data-theme=dark] .step b{color:#dbe7f8}
+html[data-theme=dark] .step.active{background:linear-gradient(135deg,#2563eb,#3b82f6);color:#fff}
 html[data-theme=dark] .step.active b{color:#fff}
-html[data-theme=dark] .step.done{background:#0f2e28;border-color:#1c4a3f}
-html[data-theme=dark] .progress{background:#1C2C3F}
-html[data-theme=dark] .tabs button{background:#142436;color:#9FB4C8}
-html[data-theme=dark] .tabs button.active{background:var(--grad);color:#fff}
-html[data-theme=dark] .fltbar{background:rgba(24,37,53,.78);border-color:#223850;color:#5F738A}
-html[data-theme=dark] .fltIn{color:#E8F0F7!important}
-html[data-theme=dark] .fltIn::placeholder{color:#5F738A}
-html[data-theme=dark] .fltCnt{color:#5EC8C3}
-html[data-theme=dark] .dstatus .ds-it{background:rgba(24,37,53,.78);border-color:rgba(255,255,255,.08);color:#9FB4C8}
-html[data-theme=dark] .dstatus .ds-it b{color:#E8F0F7}
-html[data-theme=dark] .dstatus .ds-it.ok b{color:#5EC8C3}
-html[data-theme=dark] .dstatus .ds-it.warn b{color:#E3B45C}
-html[data-theme=dark] .savedstate .svrow{background:#142436;border-color:#223850}
-html[data-theme=dark] .savedstate .svrow b{color:#E8F0F7}
-html[data-theme=dark] .savedstate .svrow span{color:#8FA6BB}
-html[data-theme=dark] .savedstate .svok{background:#0f3d33;color:#5EC8A9}
+html[data-theme=dark] .step.done{background:rgba(46,189,126,.12);border-color:rgba(46,189,126,.3)}
+html[data-theme=dark] .progress{background:rgba(160,195,255,.12)}
+html[data-theme=dark] .tabs button{background:rgba(26,44,74,.6);color:#9db2d0}
+html[data-theme=dark] .tabs button.active{background:linear-gradient(135deg,#2563eb,#3b82f6);color:#fff}
+html[data-theme=dark] .fltbar{background:rgba(22,38,64,.58);border-color:rgba(130,170,255,.16);color:#7e93b8}
+html[data-theme=dark] .fltIn{color:#e6eefb!important}
+html[data-theme=dark] .fltIn::placeholder{color:#7e93b8}
+html[data-theme=dark] .fltCnt{color:#7bb2ff}
+html[data-theme=dark] .dstatus .ds-it{background:rgba(22,38,64,.58);border-color:rgba(160,195,255,.14);color:#9db2d0}
+html[data-theme=dark] .dstatus .ds-it b{color:#e6eefb}
+html[data-theme=dark] .dstatus .ds-it.ok b{color:#4ade80}
+html[data-theme=dark] .dstatus .ds-it.warn b{color:#94a3b8}
+html[data-theme=dark] .savedstate .svrow{background:rgba(26,44,74,.6);border-color:rgba(130,170,255,.16)}
+html[data-theme=dark] .savedstate .svrow b{color:#e6eefb}
+html[data-theme=dark] .savedstate .svrow span{color:#9db2d0}
+html[data-theme=dark] .savedstate .svok{background:rgba(46,189,126,.15);color:#4ade80}
 html[data-theme=dark] #ntMenu,html[data-theme=dark] #avMenu,html[data-theme=dark] #tabMoreMenu{
- background:rgba(22,35,50,.97);border-color:#223850;box-shadow:0 24px 60px -18px #00000088;
+ background:rgba(9,21,37,.97);border-color:rgba(130,170,255,.16);box-shadow:0 24px 60px -18px rgba(0,0,0,.53);
 }
-html[data-theme=dark] .ntHead{color:#E8F0F7;border-bottom-color:#223850;background:rgba(22,35,50,.97)}
-html[data-theme=dark] .ntSec{color:#5F738A}
-html[data-theme=dark] .ntItem{color:#D9E4EF}
-html[data-theme=dark] button.ntItem:hover{background:#1c3048}
-html[data-theme=dark] .ntItem.un{background:#17304a}
-html[data-theme=dark] .ntItem.un:hover{background:#1b3a58}
-html[data-theme=dark] .ntItem.alert{background:#2e2712}
-html[data-theme=dark] .ntItem .ntTx small{color:#8FA6BB}
-html[data-theme=dark] .ntItem .ntTx b{color:#E8F0F7}
-html[data-theme=dark] .ntEmpty{color:#5F738A}
-html[data-theme=dark] .ntX{color:#5EC8C3}
-html[data-theme=dark] .ntX:hover{background:#0e858220}
-html[data-theme=dark] #avMenu button{color:#D9E4EF;background:transparent;box-shadow:none}
-html[data-theme=dark] #avMenu button:hover{background:#1c3048}
-html[data-theme=dark] .field label{color:#8FA6BB}
-html[data-theme=dark] .foot{color:#5F738A}
-html[data-theme=dark] .toast{background:#1E2D3F;color:#E8F0F7;border:1px solid #223850}
+html[data-theme=dark] .ntHead{color:#e6eefb;border-bottom-color:rgba(130,170,255,.16);background:rgba(9,21,37,.97)}
+html[data-theme=dark] .ntSec{color:#7e93b8}
+html[data-theme=dark] .ntItem{color:#dbe7f8}
+html[data-theme=dark] button.ntItem:hover{background:rgba(91,157,255,.12)}
+html[data-theme=dark] .ntItem.un{background:rgba(91,157,255,.14)}
+html[data-theme=dark] .ntItem.un:hover{background:rgba(91,157,255,.2)}
+html[data-theme=dark] .ntItem.alert{background:rgba(148,163,184,.12)}
+html[data-theme=dark] .ntItem .ntTx small{color:#9db2d0}
+html[data-theme=dark] .ntItem .ntTx b{color:#e6eefb}
+html[data-theme=dark] .ntEmpty{color:#7e93b8}
+html[data-theme=dark] .ntX{color:#7bb2ff}
+html[data-theme=dark] .ntX:hover{background:rgba(91,157,255,.12)}
+html[data-theme=dark] #avMenu button{color:#dbe7f8;background:transparent;box-shadow:none}
+html[data-theme=dark] #avMenu button:hover{background:rgba(91,157,255,.12)}
+html[data-theme=dark] .field label{color:#9db2d0}
+html[data-theme=dark] .foot{color:#7e93b8}
+html[data-theme=dark] .toast{background:rgba(9,21,37,.94);color:#e6eefb;border:1px solid rgba(160,195,255,.2)}
 html[data-theme=dark] .toast.err{background:#5a2026}
-html[data-theme=dark] .text-btn{color:#5EC8C3}
+html[data-theme=dark] .text-btn{color:#7bb2ff}
 html[data-theme=dark] .sidebottom button{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.12)}
-html[data-theme=dark] .arow .ti b{color:#E8F0F7}
-html[data-theme=dark] .loginbox p{color:#A8C4DC!important}
+html[data-theme=dark] .arow .ti b{color:#e6eefb}
+html[data-theme=dark] #app::before{background:radial-gradient(circle,rgba(37,99,235,.35),transparent 70%)}
+html[data-theme=dark] .loginbox p{color:#9db2d0!important}
 
 /* ===== FOS-portal login rebuild (dean-demo round): landing hero + white auth card ===== */
 #loginpage{display:block;padding:0;background:#071a33}
@@ -3034,7 +3032,7 @@ function users(){return head('إدارة المستخدمين','إنشاء حس�
 function logTable(rows){return rows.length?`<div class="tablewrap"><table><tr><th>التاريخ والوقت</th><th>المستخدم</th><th>العملية</th></tr>${rows.map(x=>`<tr><td>${esc(x.date)}</td><td>${esc(x.user)}</td><td>${esc(x.action)}</td></tr>`).join('')}</table></div>`:'<div class="empty">لا توجد عمليات مسجلة.</div>'}
 function modal(title,body,buttons){$('#modalroot').innerHTML=`<div class="modalbg" onclick="if(event.target===this)closeModal()"><div class="modal"><h3>${esc(title)}</h3>${body}<div class="actions">${buttons}<button class="light" onclick="closeModal()">إغلاق</button></div></div></div>`}function closeModal(){$('#modalroot').innerHTML=''}function backup(){let b=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='exam-platform-backup.json';a.click();URL.revokeObjectURL(a.href);db.settings=db.settings||{};db.settings.lastBackupAt=Date.now();log('تصدير نسخة احتياطية')}
 window.addEventListener('keydown',e=>{if(e.key==='Enter'&&!$('#loginpage').classList.contains('hidden'))login();if(e.key==='Escape')closeModal()});init().catch(err=>console.error('init failed',err));
-</script><script src="assets.js?v=20261124b"></script><script src="campus1.js?v=20261124b"></script><script src="campus2.js?v=20261124b"></script><script src="campus3.js?v=20261124b"></script><script src="campus4.js?v=20261124b"></script><script>document.querySelectorAll("img[data-lg]").forEach(i=>i.src=LOGO_U);document.querySelectorAll("img[data-lf]").forEach(i=>i.src=LOGO_F)</script><script src="app-ext.js?v=20261129i"></script><script>
+</script><script src="assets.js?v=20261124b"></script><script src="campus1.js?v=20261124b"></script><script src="campus2.js?v=20261124b"></script><script src="campus3.js?v=20261124b"></script><script src="campus4.js?v=20261124b"></script><script>document.querySelectorAll("img[data-lg]").forEach(i=>i.src=LOGO_U);document.querySelectorAll("img[data-lf]").forEach(i=>i.src=LOGO_F)</script><script src="app-ext.js?v=20261129j"></script><script>
 /* v8-login-port: advising-identical login page behaviors */
 window.fosShowAuth=function(){var h=document.getElementById('lp-home'),a=document.getElementById('lp-auth');if(h)h.classList.add('hidden');if(a)a.classList.remove('hidden');var u=document.getElementById('lu');if(u)setTimeout(function(){u.focus()},80)};
 window.fosShowHome=function(){var h=document.getElementById('lp-home'),a=document.getElementById('lp-auth');if(a)a.classList.add('hidden');if(h)h.classList.remove('hidden')};

@@ -1978,7 +1978,7 @@ const st=document.createElement('style');st.id='v13-consistency';st.textContent=
 .dw.dempty input[type=date]::-webkit-calendar-picker-indicator{opacity:.6}
 .dw.dempty::after{content:'اختر التاريخ';position:absolute;inset-inline-start:8px;top:50%;transform:translateY(-50%);color:#8aa0b8;font-size:11.5px;pointer-events:none}
 html[data-theme=dark] .dw.dempty::after{color:#6b7f95}
-.nav-num{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 4px;border-radius:7px;background:var(--teal-bg,#e6f6f4);color:var(--teal,#0f766e);font:700 11px/1 'IBM Plex Sans Arabic',sans-serif;margin-left:2px}`;
+.nav-num{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 4px;border-radius:7px;background:var(--teal-bg,#e8f0ff);color:var(--teal,#2563eb);font:700 11px/1 'IBM Plex Sans Arabic',sans-serif;margin-left:2px}`;
 document.head.appendChild(st);
 window._enhanceDates=function(){
 document.querySelectorAll('#content input[type=date]:not([data-dw]), #modalroot input[type=date]:not([data-dw])').forEach(i=>{
@@ -2018,14 +2018,14 @@ const _go14=go;go=function(p){if(p!=='setup'){window.__wizSnap=null;}return _go1
 const st=document.createElement('style');st.id='v15-wf';st.textContent=`
 .wf-strip{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;margin:0 0 6px;scrollbar-width:thin}
 .wf-item{flex:1 0 132px;max-width:170px;text-align:right;border:1px solid var(--bd,#e3e9f2);background:var(--card,#fff);border-radius:12px;padding:10px 12px;cursor:pointer;transition:.15s;font-family:inherit}
-.wf-item:hover{border-color:var(--teal,#0f766e);box-shadow:0 2px 8px rgba(15,118,110,.12)}
+.wf-item:hover{border-color:var(--teal,#2563eb);box-shadow:0 2px 8px rgba(37,99,235,.12)}
 .wf-item .wf-top{display:flex;align-items:center;gap:7px;margin-bottom:5px}
-.wf-item .wf-num{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:7px;background:var(--teal-bg,#e6f6f4);color:var(--teal,#0f766e);font:700 11px/1 'IBM Plex Sans Arabic',sans-serif}
+.wf-item .wf-num{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:7px;background:var(--teal-bg,#e8f0ff);color:var(--teal,#2563eb);font:700 11px/1 'IBM Plex Sans Arabic',sans-serif}
 .wf-item .wf-name{font-weight:700;font-size:12.5px}
 .wf-item .wf-st{font-size:11px;color:var(--tx3,#8aa0b8);display:flex;align-items:center;gap:5px}
 .wf-dot{width:8px;height:8px;border-radius:50%;background:#c3ced9;flex:none}
-.wf-done .wf-dot{background:#0f766e}
-.wf-done .wf-num{background:#0f766e;color:#fff}
+.wf-done .wf-dot{background:#2563eb}
+.wf-done .wf-num{background:#2563eb;color:#fff}
 .wf-off .wf-dot{background:#d97706}
 html[data-theme=dark] .wf-item{background:var(--card,#16222f);border-color:var(--bd,#243246)}`;
 document.head.appendChild(st);
@@ -2078,12 +2078,12 @@ const st=document.createElement('style');st.id='v16-sidebar';st.textContent=`
 #app.hidden{display:none!important}
 #side,#side *,#nav,#nav *{scrollbar-width:thin;scrollbar-color:#344b67 transparent}
 #side::-webkit-scrollbar,#side *::-webkit-scrollbar,#nav::-webkit-scrollbar,#nav *::-webkit-scrollbar{width:9px}
-#side::-webkit-scrollbar-thumb,#side *::-webkit-scrollbar-thumb,#nav::-webkit-scrollbar-thumb,#nav *::-webkit-scrollbar-thumb{background:linear-gradient(#14b8a6,#0891b2);border-radius:99px}
+#side::-webkit-scrollbar-thumb,#side *::-webkit-scrollbar-thumb,#nav::-webkit-scrollbar-thumb,#nav *::-webkit-scrollbar-thumb{background:linear-gradient(#3b82f6,#0891b2);border-radius:99px}
 #side::-webkit-scrollbar-track,#side *::-webkit-scrollbar-track,#nav::-webkit-scrollbar-track,#nav *::-webkit-scrollbar-track{background:transparent}
 #nav .adv-sec{font-size:.65rem;font-weight:700;letter-spacing:.04em;color:rgba(255,255,255,.4);padding:.85rem .85rem .35rem;margin-top:.35rem}
 #nav button.nav-item{display:flex;align-items:center;gap:.65rem;padding:.65rem .85rem;border-radius:8px;font-size:.875rem;font-weight:600;color:rgba(255,255,255,.75);background:none;border:none;width:100%;text-align:right;cursor:pointer;margin-bottom:2px;box-shadow:none}
 #nav button.nav-item:hover{background:rgba(255,255,255,.08);color:#fff;filter:none}
-#nav button.nav-item.active{background:rgba(20,184,166,.2);color:#2dd4bf}
+#nav button.nav-item.active{background:rgba(59,130,246,.2);color:#2dd4bf}
 #nav button.nav-item i{width:1.15rem;text-align:center;opacity:.9}
 #nav .nav-num{display:none}`;
 document.head.appendChild(st);

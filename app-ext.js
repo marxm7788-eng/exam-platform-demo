@@ -2211,3 +2211,14 @@ const st=document.createElement('style');st.id='v17e-blue';st.textContent=`
 #loginpage input:focus,#loginpage select:focus,#loginpage textarea:focus{border-color:#2563eb!important;box-shadow:0 0 0 3px rgba(59,130,246,.25)!important}`;
 document.head.appendChild(st);
 })();
+
+// ===== v17f: higher-specificity blue fixes (beat late inline styles) (Nov 29) =====
+(function(){
+const st=document.createElement('style');st.id='v17f-blue';st.textContent=`
+#content .stats .stat .si,#content .stat:nth-child(even) .si{background:linear-gradient(135deg,rgba(59,130,246,.18),rgba(99,102,241,.16))!important;color:#2563eb!important}
+#content .hero h2{color:#fff!important}
+#content .hero small{color:#93c5fd!important}
+#content .hero .ringwrap small{color:#c7d8ea!important}
+#side .av,#side .sidebar-avatar{background:linear-gradient(145deg,#93c5fd,#2563eb)!important;color:#0c1e36!important}`;
+document.head.appendChild(st);
+})();

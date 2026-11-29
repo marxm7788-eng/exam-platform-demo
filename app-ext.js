@@ -1706,8 +1706,8 @@ function showGreeting(kind, name, done) {
   ov.className = 'greet-overlay';
   ov.setAttribute('role', 'status');
   const bg = (typeof CAMPUS1 !== 'undefined' && CAMPUS1) ? CAMPUS1 : '';
-  if (bg) ov.style.background = "url('" + bg + "') center / cover no-repeat, linear-gradient(135deg,#0c1e36 0%,#123250 60%,#0f766e 130%)";
-  else ov.style.background = 'linear-gradient(135deg,#0c1e36 0%,#123250 60%,#0f766e 130%)';
+  if (bg) ov.style.background = "url('" + bg + "') center / cover no-repeat, linear-gradient(135deg,#0c1e36 0%,#123250 60%,#1e40af 130%)";
+  else ov.style.background = 'linear-gradient(135deg,#0c1e36 0%,#123250 60%,#1e40af 130%)';
   const lu = (typeof LOGO_U !== 'undefined') ? LOGO_U : '';
   const lf = (typeof LOGO_F !== 'undefined') ? LOGO_F : '';
   ov.innerHTML = '<div class="greet-box"><div class="greet-brand"><img class="greet-logo" src="' + lu + '" alt="" /><div class="greet-brand-titles"><div class="greet-brand-title">منصة إدارة جداول الامتحانات</div><div class="greet-brand-sub">كلية العلوم · جامعة سوهاج</div></div><img class="greet-logo" src="' + lf + '" alt="" /></div><div class="greet-word">' + (kind === 'bye' ? 'وداعاً' : 'أهلاً') + '</div>' + (name ? '<div class="greet-name">' + esc(name) + '</div>' : '') + '</div>';
@@ -2163,5 +2163,25 @@ table:not(.matrix) tbody tr:hover td{background:rgba(37,99,235,.06)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media(max-width:700px){#app::before,#app::after{filter:blur(60px)}.panel{border-radius:16px!important}}
 @media print{body{background-image:none!important}#app::before,#app::after{display:none!important}}`;
+document.head.appendChild(st);
+})();
+
+// ===== v17b: blue sweep — remaining teal holdouts (Nov 29) =====
+(function(){
+const st=document.createElement('style');st.id='v17b-blue';st.textContent=`
+#app #nav button.nav-item.active{color:#fff!important}
+#app .nav-item.active i{color:#cfe3ff!important}
+.stat .si,.stat:nth-child(even) .si{background:linear-gradient(135deg,rgba(59,130,246,.18),rgba(99,102,241,.16))!important;color:#2563eb!important}
+.head h1:before{background:linear-gradient(180deg,#2563eb,#123a5c)!important}
+.panel button.teal,.modal button.teal,.head .actions button.teal{background:linear-gradient(135deg,#2563eb,#3b82f6)!important;box-shadow:0 6px 18px rgba(37,99,235,.28)!important}
+#topbarTabs .tab-hl{background:linear-gradient(120deg,#2563eb,#60a5fa)!important}
+.portal-clock-calendar{background:rgba(37,99,235,.09)!important;color:#2563eb!important}
+.lp-title span,.hero-title span{background:linear-gradient(90deg,#60a5fa,#3b82f6)!important;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important;color:#60a5fa!important}
+.lp-cta{background:linear-gradient(135deg,#2563eb,#3b82f6)!important;box-shadow:0 8px 22px rgba(37,99,235,.35)!important}
+.lp-kicker{color:#93c5fd!important}
+.lp-feat{color:#dbeafe!important}
+.lp-feat i{color:#93c5fd!important}
+.wf-done .wf-num{background:#2563eb!important;color:#fff!important}
+.wf-done .wf-dot{background:#2563eb!important}`;
 document.head.appendChild(st);
 })();

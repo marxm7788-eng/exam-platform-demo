@@ -2202,3 +2202,12 @@ const st=document.createElement('style');st.id='v17d-blue';st.textContent=`
 #loginpage .sub{color:#3b82f6!important}`;
 document.head.appendChild(st);
 })();
+
+// ===== v17e: id-scoped login button/focus -> blue (Nov 29) =====
+(function(){
+const st=document.createElement('style');st.id='v17e-blue';st.textContent=`
+#loginpage .btn-login-main{background:linear-gradient(135deg,#1d4ed8,#3b82f6)!important;box-shadow:0 8px 22px rgba(37,99,235,.35)!important}
+#loginpage .btn-login-main:hover{background:linear-gradient(135deg,#1e40af,#2563eb)!important}
+#loginpage input:focus,#loginpage select:focus,#loginpage textarea:focus{border-color:#2563eb!important;box-shadow:0 0 0 3px rgba(59,130,246,.25)!important}`;
+document.head.appendChild(st);
+})();

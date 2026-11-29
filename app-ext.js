@@ -2185,3 +2185,11 @@ const st=document.createElement('style');st.id='v17b-blue';st.textContent=`
 .wf-done .wf-dot{background:#2563eb!important}`;
 document.head.appendChild(st);
 })();
+
+// ===== v17c: landing CTA + feat icon chips -> blue (Nov 29) =====
+(function(){
+const st=document.createElement('style');st.id='v17c-blue';st.textContent=`
+.btn-hero-primary,.btn-home-cta,.lp-home-actions button{background:linear-gradient(135deg,#2563eb,#3b82f6)!important;box-shadow:0 8px 22px rgba(37,99,235,.4)!important;color:#fff!important}
+.lp-feat i,.lp-feat .ic{background:rgba(37,99,235,.25)!important;color:#93c5fd!important}`;
+document.head.appendChild(st);
+})();

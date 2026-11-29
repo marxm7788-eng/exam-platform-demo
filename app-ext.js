@@ -2229,3 +2229,10 @@ const st=document.createElement('style');st.id='v17g-blue';st.textContent=`
 .top .fa-calendar-days,.top .fa-clock,header .fa-calendar-days,header .fa-clock{color:#2563eb!important}`;
 document.head.appendChild(st);
 })();
+
+// ===== v17h: topbar title icon chip -> blue (Nov 29) =====
+(function(){
+const st=document.createElement('style');st.id='v17h-blue';st.textContent=`
+.top .topbar-title::before,header .topbar-title::before{background:linear-gradient(135deg,#2563eb,#3b82f6)!important;color:#fff!important;box-shadow:0 6px 16px rgba(37,99,235,.28)}`;
+document.head.appendChild(st);
+})();

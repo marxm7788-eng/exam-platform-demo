@@ -305,7 +305,7 @@ const _dash3=dashboard;dashboard=function(){return page==='alloc'?allocPage():_d
 const _te3=taskEditor;taskEditor=function(e,k){let h=_te3(e,k);if(typeof h!=='string')return h;let t=e.tasks[k]||{courses:[]},cs=(t.courses||[]).filter(c=>c.slot);if(!cs.length)return h;let lk=isLocked(t);
 return h+`<section class="panel" style="margin-top:14px"><h3>بيانات الطباعة للمقررات (اختيارية)</h3><p class="muted">المحاضر وعدد المتخلفين يظهران في الجدول الرسمي المطبوع. تُحفظ مع مقررات هذا البرنامج.${lk?' التعديل متوقف لأن الجدول مُرسل أو معتمد.':''}</p><div class="tablewrap"><table><tr><th>الكود</th><th>المقرر</th><th>المحاضر</th><th>عدد المتخلفين</th></tr>${cs.map(c=>`<tr><td>${esc(c.code)}</td><td>${esc(c.name)}</td><td><input value="${esc(c.lect||'')}" ${lk?'disabled':''} onchange="setCourseExtra('${esc(k)}','${esc(c.code)}','lect',this.value)"></td><td><input type="number" min="0" style="width:90px" value="${c.carry||''}" ${lk?'disabled':''} onchange="setCourseExtra('${esc(k)}','${esc(c.code)}','carry',this.value)"></td></tr>`).join('')}</table></div></section>`};
 function setCourseExtra(k,code,f,v){let e=active();if(!e)return;let t=e.tasks[k];if(!t||isLocked(t))return toast('التعديل متوقف',true);if(!(me.role==='admin'||e.assign[k]===me.id))return toast('غير مصرح',true);let c=(t.courses||[]).find(x=>x.code===code);if(!c)return;if(f==='carry')c.carry=+v>0?Math.floor(+v):0;else c.lect=String(v).trim();save();log('تحديث بيانات الطباعة للمقرر '+code)}
-const LVC=[['#1b7f6b','#d6efe8'],['#1f5fa8','#d9e7f7'],['#b5650d','#fbe6c8'],['#7b3fa0','#ead9f4']];
+const LVC=[['#1b7f6b','#d6efe8'],['#1f5fa8','#d9e7f7'],['#475569','#e2e8f0'],['#7b3fa0','#ead9f4']];
 const Q_TXT='حاصلة على شهادة الاعتماد من الهيئة القومية لضمان جودة التعليم والاعتماد منذ يوليو عام ٢٠١٢';
 function prn(e){e.print=e.print||{};return e.print}
 function offModel(){let e=active(),ok=['معتمد','منشور'],P=programs(),out=[];
@@ -2004,7 +2004,7 @@ const c=document.getElementById('content');
 if(!c||c.querySelector('.backup-reminder'))return;
 const d=document.createElement('div');
 d.className='panel backup-reminder';
-d.style.cssText='display:flex;align-items:center;gap:12px;border-inline-start:4px solid #b45309;margin-bottom:14px';
+d.style.cssText='display:flex;align-items:center;gap:12px;border-inline-start:4px solid #5b7089;margin-bottom:14px';
 d.innerHTML='<i class="fas fa-exclamation-triangle" style="color:#5b7089;font-size:18px"></i><div style="flex:1"><b>تذكير بالنسخ الاحتياطي</b><div class="muted" style="font-size:12px;margin-top:2px">'+(s.lastBackupAt?'مرّ أكثر من 7 أيام على آخر نسخة احتياطية.':'لم تُؤخذ نسخة احتياطية من البيانات بعد.')+' صدّر نسخة من صفحة «القاعات والمباني» للحفاظ على بياناتك.</div></div><button class="sm teal" onclick="go(\'rooms\')">النسخ الآن</button><button class="sm light" onclick="db.settings.backupSnooze=Date.now()+3*864e5;save();render()">تذكير لاحقًا</button>';
 c.insertBefore(d,c.firstChild);
 }catch(e){}
@@ -2026,7 +2026,7 @@ const st=document.createElement('style');st.id='v15-wf';st.textContent=`
 .wf-dot{width:8px;height:8px;border-radius:50%;background:#c3ced9;flex:none}
 .wf-done .wf-dot{background:#2563eb}
 .wf-done .wf-num{background:#2563eb;color:#fff}
-.wf-off .wf-dot{background:#d97706}
+.wf-off .wf-dot{background:#94a3b8}
 html[data-theme=dark] .wf-item{background:var(--card,#16222f);border-color:var(--bd,#243246)}`;
 document.head.appendChild(st);
 window._wfStrip=function(){

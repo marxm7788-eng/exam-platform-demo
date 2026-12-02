@@ -2312,7 +2312,7 @@ c.querySelectorAll('.tablewrap').forEach(wrap=>{
 if(wrap.dataset.tflt)return;wrap.dataset.tflt='1';
 let table=wrap.querySelector('table');if(!table)return;
 let rows=[...table.querySelectorAll('tr')].filter(tr=>!tr.querySelector('th'));
-if(rows.length<6)return; // جداول صغيرة لا تحتاج تصفية
+if(rows.length<3)return; // جداول صغيرة لا تحتاج تصفية
 let bar=document.createElement('div');bar.className='tflt no-print';
 bar.innerHTML='<span class="fico">⌕</span><input placeholder="تصفية هذا الجدول…" aria-label="تصفية هذا الجدول"><span class="tfltCnt"></span>';
 let inp=bar.querySelector('input');inp._tbl=table;

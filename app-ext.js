@@ -2286,3 +2286,127 @@ html[data-theme=dark] .modalbg{background:rgba(4,10,20,.66)}
 html[data-theme=dark] .side .brand small,html[data-theme=dark] .side .profile small{color:#9db2d0}`;
 document.head.appendChild(st);
 })();
+
+// ===== ext17: تحسين شامل — per-table filters (بدل شريط الصفحة)، رؤوس جداول ثابتة، حماية طباعة =====
+(function(){
+// 1) تعطيل شريط التصفية على مستوى الصفحة (ext14) لصالح تصفية لكل جدول على حدة
+try{ if(window.FLT_PAGES||typeof FLT_PAGES!=='undefined'){ FLT_PAGES.length=0; } }catch(e){}
+const TF_PAGES=['dashboard','setup','tracking','review','published','tasks','observers','alloc','users','rooms','reports','logs','assign'];
+function tfltApply(inp){
+let q=(inp.value||'').trim();
+let table=inp._tbl; if(!table||!table.isConnected)return;
+let rows=[...table.querySelectorAll('tr')].filter(tr=>!tr.querySelector('th')&&!tr.classList.contains('fltEmpty14'));
+let shown=0;
+rows.forEach(tr=>{let s=!q||tr.textContent.includes(q);tr.style.display=s?'':'none';if(s)shown++});
+let cnt=inp.parentElement.querySelector('.tfltCnt');if(cnt)cnt.textContent=q?shown+' / '+rows.length:'';
+let empty=table.querySelector('.fltEmpty14');
+if(!empty&&table.querySelector('tr')){empty=document.createElement('tr');empty.className='fltEmpty14';empty.style.display='none';empty.innerHTML='<td colspan="12" class="empty">لا نتائج مطابقة للتصفية</td>';table.appendChild(empty)}
+if(empty)empty.style.display=(q&&shown===0)?'':'none';
+}
+function addTableFilters(){
+try{
+let c=document.getElementById('content');if(!c)return;
+if(!TF_PAGES.includes(page))return;
+if(c.querySelector('input[placeholder^="بحث"]'))return; // صفحة لها بحث خاص (الملاحظون)
+c.querySelectorAll('.tablewrap').forEach(wrap=>{
+if(wrap.dataset.tflt)return;wrap.dataset.tflt='1';
+let table=wrap.querySelector('table');if(!table)return;
+let rows=[...table.querySelectorAll('tr')].filter(tr=>!tr.querySelector('th'));
+if(rows.length<6)return; // جداول صغيرة لا تحتاج تصفية
+let bar=document.createElement('div');bar.className='tflt no-print';
+bar.innerHTML='<span class="fico">⌕</span><input placeholder="تصفية هذا الجدول…" aria-label="تصفية هذا الجدول"><span class="tfltCnt"></span>';
+let inp=bar.querySelector('input');inp._tbl=table;
+inp.addEventListener('input',()=>tfltApply(inp));
+inp.addEventListener('keydown',e=>{if(e.key==='Escape'){inp.value='';tfltApply(inp)}});
+wrap.parentNode.insertBefore(bar,wrap);
+});
+}catch(e){}
+}
+const _r17=render;
+render=function(){_r17();addTableFilters()};
+// 2) أنماط ext17
+let st17=document.createElement('style');
+st17.textContent=`
+.tflt{display:flex;align-items:center;gap:6px;margin:0 2px 6px;color:#7d92a8;font-size:12px}
+.tflt input{flex:0 1 260px;min-height:0!important;padding:6px 12px!important;border:1px solid #dde6f0!important;border-radius:999px!important;font-size:12px;background:#fff!important;box-shadow:0 2px 8px -6px #0b254022}
+.tflt input:focus{border-color:#2563eb!important;box-shadow:0 0 0 3px #2563eb17!important}
+.tflt .fico{font-size:13px}
+.tfltCnt{font-size:11px;font-weight:700;color:#1d4ed8;white-space:nowrap}
+html[data-theme=dark] .tflt{color:#7e93b8}
+html[data-theme=dark] .tflt input{background:rgba(22,38,64,.58)!important;border-color:rgba(130,170,255,.16)!important;color:#e6eefb!important}
+html[data-theme=dark] .tflt input::placeholder{color:#7e93b8}
+html[data-theme=dark] .tflt input:focus{border-color:#5b9dff!important;box-shadow:0 0 0 3px #5b9dff22!important}
+html[data-theme=dark] .tfltCnt{color:#7bb2ff}
+.tablewrap{max-height:72vh}
+.tablewrap th{position:sticky;top:0;z-index:2;box-shadow:0 1px 0 var(--line,#e1e8ef)}
+.fltEmpty14 td{border-bottom:0}
+@media print{
+.tablewrap{max-height:none!important;overflow:visible!important}
+.tablewrap th{position:static!important}
+.tablewrap tr{break-inside:avoid}
+.tflt,.fltbar{display:none!important}
+}`;
+document.head.appendChild(st17);
+})();
+
+// ext17b: sortable table headers — اضغط على عنوان العمود للترتيب تصاعدي/تنازلي
+(function(){
+function cellVal(tr,i){let c=tr.children[i];if(!c)return '';let t=c.textContent.trim();
+let n=parseFloat(t.replace(/[^\d.\-]/g,''));return (t!==''&&!isNaN(n)&&/^[\d.,\-%+ \/]+$/.test(t))?n:t;}
+function makeSortable(table){
+if(table.dataset.sortable)return;table.dataset.sortable='1';
+let head=[...table.querySelectorAll('tr')].find(tr=>tr.querySelector('th'));if(!head)return;
+[...head.querySelectorAll('th')].forEach((th,i)=>{
+if(th.closest('.matrix')||th.classList.contains('d'))return;
+th.classList.add('sortable');th.title='اضغط للترتيب';
+th.addEventListener('click',()=>{
+let dir=th.dataset.dir==='asc'?'desc':'asc';
+head.querySelectorAll('th').forEach(o=>{delete o.dataset.dir;o.classList.remove('s-asc','s-desc')});
+th.dataset.dir=dir;th.classList.add(dir==='asc'?'s-asc':'s-desc');
+let bodyRows=[...table.querySelectorAll('tr')].filter(tr=>!tr.querySelector('th')&&!tr.classList.contains('fltEmpty14'));
+let empty=table.querySelector('.fltEmpty14');
+bodyRows.sort((a,b)=>{let x=cellVal(a,i),y=cellVal(b,i),r;
+if(typeof x==='number'&&typeof y==='number')r=x-y;else r=String(x).localeCompare(String(y),'ar');
+return dir==='asc'?r:-r;});
+bodyRows.forEach(tr=>table.appendChild(tr));
+if(empty)table.appendChild(empty);
+});
+});
+}
+const _r17b=render;
+render=function(){_r17b();
+try{document.querySelectorAll('#content .tablewrap table').forEach(t=>{
+if(t.classList.contains('matrix')||t.classList.contains('sig')||t.classList.contains('hd'))return;
+makeSortable(t);});}catch(e){}
+};
+let st=document.createElement('style');
+st.textContent=`
+th.sortable{cursor:pointer;user-select:none}
+th.sortable:hover{color:#1d4ed8}
+th.sortable::after{content:'⇅';opacity:.3;margin-inline-start:5px;font-size:10px}
+th.s-asc::after{content:'↑';opacity:1;color:#1d4ed8}
+th.s-desc::after{content:'↓';opacity:1;color:#1d4ed8}
+html[data-theme=dark] th.sortable:hover{color:#7bb2ff}
+html[data-theme=dark] th.s-asc::after,html[data-theme=dark] th.s-desc::after{color:#7bb2ff}`;
+document.head.appendChild(st);
+})();
+
+// ext17c: زر العودة لأعلى الصفحة + تحسين حالات الجداول الفارغة
+(function(){
+let btn=document.createElement('button');
+btn.id='toTop';btn.className='no-print';btn.setAttribute('aria-label','العودة لأعلى الصفحة');
+btn.innerHTML='↑';
+btn.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+document.addEventListener('DOMContentLoaded',()=>document.body.appendChild(btn));
+if(document.body)document.body.appendChild(btn);
+let t=null;
+window.addEventListener('scroll',()=>{btn.classList.toggle('show',window.scrollY>500)},{passive:true});
+let st=document.createElement('style');
+st.textContent=`
+#toTop{position:fixed;bottom:22px;inset-inline-start:22px;width:42px;height:42px;border-radius:50%;background:#1d4ed8;color:#fff;font-size:18px;display:grid;place-items:center;box-shadow:0 6px 18px -4px #1d4ed866;opacity:0;pointer-events:none;transform:translateY(10px);transition:opacity .25s,transform .25s;z-index:40;padding:0}
+#toTop.show{opacity:1;pointer-events:auto;transform:none}
+#toTop:hover{filter:brightness(1.12)}
+html[data-theme=dark] #toTop{background:#5b9dff;color:#07111f}
+@media(max-width:720px){#toTop{bottom:16px;inset-inline-start:16px;width:38px;height:38px}}`;
+document.head.appendChild(st);
+})();

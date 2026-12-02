@@ -2400,7 +2400,7 @@ btn.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
 document.addEventListener('DOMContentLoaded',()=>document.body.appendChild(btn));
 if(document.body)document.body.appendChild(btn);
 let t=null;
-window.addEventListener('scroll',()=>{btn.classList.toggle('show',window.scrollY>500)},{passive:true});
+window.addEventListener('scroll',()=>{btn.classList.toggle('show',window.scrollY>300)},{passive:true});
 let st=document.createElement('style');
 st.textContent=`
 #toTop{position:fixed;bottom:22px;inset-inline-start:22px;width:42px;height:42px;border-radius:50%;background:#1d4ed8;color:#fff;font-size:18px;display:grid;place-items:center;box-shadow:0 6px 18px -4px #1d4ed866;opacity:0;pointer-events:none;transform:translateY(10px);transition:opacity .25s,transform .25s;z-index:40;padding:0}

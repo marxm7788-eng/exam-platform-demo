@@ -305,7 +305,7 @@ const _dash3=dashboard;dashboard=function(){return page==='alloc'?allocPage():_d
 const _te3=taskEditor;taskEditor=function(e,k){let h=_te3(e,k);if(typeof h!=='string')return h;let t=e.tasks[k]||{courses:[]},cs=(t.courses||[]).filter(c=>c.slot);if(!cs.length)return h;let lk=isLocked(t);
 return h+`<section class="panel" style="margin-top:14px"><h3>بيانات الطباعة للمقررات (اختيارية)</h3><p class="muted">المحاضر وعدد المتخلفين يظهران في الجدول الرسمي المطبوع. تُحفظ مع مقررات هذا البرنامج.${lk?' التعديل متوقف لأن الجدول مُرسل أو معتمد.':''}</p><div class="tablewrap"><table><tr><th>الكود</th><th>المقرر</th><th>المحاضر</th><th>عدد المتخلفين</th></tr>${cs.map(c=>`<tr><td>${esc(c.code)}</td><td>${esc(c.name)}</td><td><input value="${esc(c.lect||'')}" ${lk?'disabled':''} onchange="setCourseExtra('${esc(k)}','${esc(c.code)}','lect',this.value)"></td><td><input type="number" min="0" style="width:90px" value="${c.carry||''}" ${lk?'disabled':''} onchange="setCourseExtra('${esc(k)}','${esc(c.code)}','carry',this.value)"></td></tr>`).join('')}</table></div></section>`};
 function setCourseExtra(k,code,f,v){let e=active();if(!e)return;let t=e.tasks[k];if(!t||isLocked(t))return toast('التعديل متوقف',true);if(!(me.role==='admin'||e.assign[k]===me.id))return toast('غير مصرح',true);let c=(t.courses||[]).find(x=>x.code===code);if(!c)return;if(f==='carry')c.carry=+v>0?Math.floor(+v):0;else c.lect=String(v).trim();save();log('تحديث بيانات الطباعة للمقرر '+code)}
-const LVC=[['#1b7f6b','#d6efe8'],['#1f5fa8','#d9e7f7'],['#475569','#e2e8f0'],['#7b3fa0','#ead9f4']];
+const LVC=[['#047857','#d1fae5'],['#1f5fa8','#d9e7f7'],['#475569','#e2e8f0'],['#7b3fa0','#ead9f4']];
 const Q_TXT='حاصلة على شهادة الاعتماد من الهيئة القومية لضمان جودة التعليم والاعتماد منذ يوليو عام ٢٠١٢';
 function prn(e){e.print=e.print||{};return e.print}
 function offModel(){let e=active(),ok=['معتمد','منشور'],P=programs(),out=[];
@@ -468,7 +468,7 @@ if(typeof me!=='undefined'&&me){try{log('تحميل البيانات التجر�
 try{toast('تم تحميل البيانات التجريبية الكاملة. سجّل الدخول بحساب admin أو view لتجربتها.')}catch(x){}
 }
 (function(){
-const mk=()=>{let b=document.createElement('button');b.type='button';b.id='loadSampleBtn';b.style.cssText='margin-top:10px;width:100%;background:#fff;color:#0b4a52;border:2px solid #118a86;border-radius:12px;padding:12px;font-weight:700;cursor:pointer;box-shadow:none';b.textContent='تحميل البيانات التجريبية الكاملة (كل برامج الكلية)';b.onclick=loadSample;return b};
+const mk=()=>{let b=document.createElement('button');b.type='button';b.id='loadSampleBtn';b.style.cssText='margin-top:10px;width:100%;background:#fff;color:#1d4ed8;border:2px solid #118a86;border-radius:12px;padding:12px;font-weight:700;cursor:pointer;box-shadow:none';b.textContent='تحميل البيانات التجريبية الكاملة (كل برامج الكلية)';b.onclick=loadSample;return b};
 const put=()=>{let L=document.getElementById('login');if(!L||document.getElementById('loadSampleBtn'))return;let w=document.createTreeWalker(L,NodeFilter.SHOW_TEXT),n,t=null;while(n=w.nextNode()){if(n.nodeValue.includes('حسابات تجريبية: اضغط')){t=n.parentElement;break}}
 if(t){t.insertAdjacentElement('afterend',mk());let h=document.createElement('small');h.id='loadSampleHint';h.style.cssText='display:block;margin-top:6px;opacity:.75';h.textContent='يملأ المنصة بإصدار كامل لتجربتها فورًا. البيانات تُحفظ في متصفحك فقط.';document.getElementById('loadSampleBtn').insertAdjacentElement('afterend',h)}};
 put();document.addEventListener('DOMContentLoaded',put);setTimeout(put,500);
@@ -2078,12 +2078,12 @@ const st=document.createElement('style');st.id='v16-sidebar';st.textContent=`
 #app.hidden{display:none!important}
 #side,#side *,#nav,#nav *{scrollbar-width:thin;scrollbar-color:#344b67 transparent}
 #side::-webkit-scrollbar,#side *::-webkit-scrollbar,#nav::-webkit-scrollbar,#nav *::-webkit-scrollbar{width:9px}
-#side::-webkit-scrollbar-thumb,#side *::-webkit-scrollbar-thumb,#nav::-webkit-scrollbar-thumb,#nav *::-webkit-scrollbar-thumb{background:linear-gradient(#3b82f6,#0891b2);border-radius:99px}
+#side::-webkit-scrollbar-thumb,#side *::-webkit-scrollbar-thumb,#nav::-webkit-scrollbar-thumb,#nav *::-webkit-scrollbar-thumb{background:linear-gradient(#3b82f6,#60a5fa);border-radius:99px}
 #side::-webkit-scrollbar-track,#side *::-webkit-scrollbar-track,#nav::-webkit-scrollbar-track,#nav *::-webkit-scrollbar-track{background:transparent}
 #nav .adv-sec{font-size:.65rem;font-weight:700;letter-spacing:.04em;color:rgba(255,255,255,.4);padding:.85rem .85rem .35rem;margin-top:.35rem}
 #nav button.nav-item{display:flex;align-items:center;gap:.65rem;padding:.65rem .85rem;border-radius:8px;font-size:.875rem;font-weight:600;color:rgba(255,255,255,.75);background:none;border:none;width:100%;text-align:right;cursor:pointer;margin-bottom:2px;box-shadow:none}
 #nav button.nav-item:hover{background:rgba(255,255,255,.08);color:#fff;filter:none}
-#nav button.nav-item.active{background:rgba(59,130,246,.2);color:#2dd4bf}
+#nav button.nav-item.active{background:rgba(59,130,246,.2);color:#93c5fd}
 #nav button.nav-item i{width:1.15rem;text-align:center;opacity:.9}
 #nav .nav-num{display:none}`;
 document.head.appendChild(st);
